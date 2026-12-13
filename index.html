@@ -6,124 +6,51 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Літургія">
-  <title>Молитва Церкви — Літургія</title>
+  <title>Молитва Церкви</title>
   <style>
     :root {
-      --bg: #fdfbf7;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #57534e;
-      --accent: #8b1e24;
-      --border: #e7e5e4;
+      --bg: #fdfbf7; --surface: #ffffff; --text: #1c1917;
+      --muted: #57534e; --accent: #8b1e24; --border: #e7e5e4;
       --font-size: 18px;
     }
     body.dark {
-      --bg: #121212;
-      --surface: #1e1e1e;
-      --text: #e7e5e4;
-      --muted: #a8a29e;
-      --accent: #e0525a;
-      --border: #2e2e2e;
+      --bg: #121212; --surface: #1e1e1e; --text: #e7e5e4;
+      --muted: #a8a29e; --accent: #e0525a; --border: #2e2e2e;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Georgia", serif;
-      font-size: var(--font-size);
-      line-height: 1.65;
-      padding-bottom: 80px;
+      font-size: var(--font-size); line-height: 1.65; padding-bottom: 90px;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
     }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+    .top-row, .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .top-row { margin-bottom: 8px; }
+    .app-title { font-weight: 700; font-size: 17px; color: var(--accent); font-family: sans-serif; }
+    button, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px; font-family: sans-serif;
     }
-    .app-title {
-      font-weight: 700;
-      font-size: 17px;
-      color: var(--accent);
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .controls {
-      display: flex;
-      gap: 8px;
-    }
-    button {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 14px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      cursor: pointer;
-    }
-    button.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .cal-switch {
-      display: flex;
-      gap: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .cal-switch button {
-      flex: 1;
-      font-size: 13px;
-      padding: 6px;
-    }
-    main {
-      padding: 16px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .cal-switch button { flex: 1; }
+    .nav-bar { margin-top: 8px; display: flex; gap: 6px; }
+    .nav-bar select { flex: 1; font-weight: 600; }
+    main { padding: 14px; max-width: 680px; margin: 0 auto; }
     .date-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
     }
-    .date-main {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .date-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .rubric {
-      color: var(--accent);
-      font-style: italic;
-      font-size: 0.9em;
-      margin: 14px 0 6px;
-    }
-    .prayer {
-      margin: 0 0 12px;
-    }
+    .date-main { font-weight: 700; color: var(--accent); font-size: 16px; font-family: sans-serif; }
+    .date-sub { font-size: 14px; color: var(--muted); margin-top: 4px; font-family: sans-serif; }
+    .rubric { color: var(--accent); font-style: italic; font-size: 0.9em; margin: 14px 0 4px; }
+    .prayer { margin: 0 0 12px; }
     h2 {
-      font-size: 1.2em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-top: 24px;
+      font-size: 1.15em; color: var(--accent); border-bottom: 1px solid var(--border);
+      padding-bottom: 6px; margin-top: 26px; scroll-margin-top: 145px;
     }
   </style>
 </head>
@@ -131,86 +58,98 @@
   <header>
     <div class="top-row">
       <div class="app-title">✝ Молитва Церкви</div>
-      <div class="controls">
+      <div class="row">
         <button onclick="changeFont(-2)">А-</button>
         <button onclick="changeFont(2)">А+</button>
-        <button onclick="toggleTheme()" id="themeBtn">Тема</button>
+        <button onclick="toggleTheme()">Тема</button>
       </div>
     </div>
-    <div class="cal-switch">
+    <div class="row cal-switch">
       <button id="btnNew" class="active" onclick="setCal('new')">Новоюліанський</button>
       <button id="btnOld" onclick="setCal('old')">Юліанський</button>
+    </div>
+    <div class="nav-bar">
+      <select id="serviceSelect" onchange="switchService(this.value)">
+        <option value="chrysostom">Літургія Івана Золотоустого</option>
+        <option value="basil">Літургія Василія Великого</option>
+        <option value="presanctified">Літургія Ранішосвячених Дарів</option>
+      </select>
+      <select id="tocSelect" onchange="jumpTo(this.value)">
+        <option value="">Зміст...</option>
+      </select>
     </div>
   </header>
 
   <main>
     <div class="date-card">
-      <div class="date-main" id="dateTitle">Завантаження дати...</div>
-      <div class="date-sub" id="liturgyInfo">Божественна Літургія святителя Івана Золотоустого</div>
+      <div class="date-main" id="dateTitle"></div>
+      <div class="date-sub" id="dayInfo">Завантаження календаря...</div>
     </div>
-
-    <div id="content">
-      <h2>Початок Божественної Літургії</h2>
-      <div class="rubric">Диякон:</div>
-      <p class="prayer">Благослови, владико.</p>
-      <div class="rubric">Священик:</div>
-      <p class="prayer">Благословенне Царство Отця, і Сина, і Святого Духа, нині, і повсякчас, і на віки віків.</p>
-      <div class="rubric">Хор:</div>
-      <p class="prayer">Амінь.</p>
-
-      <h2>Мирна єктенія</h2>
-      <div class="rubric">Диякон:</div>
-      <p class="prayer">В мирі Господу помолімся.</p>
-      <div class="rubric">Хор:</div>
-      <p class="prayer">Господи, помилуй.</p>
-      <div class="rubric">Диякон:</div>
-      <p class="prayer">За мир з висот і спасіння душ наших Господу помолімся.</p>
-      <p class="prayer">За мир всього світу, добрий стан святих Божих Церков і з'єднання всіх Господу помолімся.</p>
-      <p class="prayer">За святий храм цей і тих, що з вірою, побожністю і страхом Божим входять до нього, Господу помолімся.</p>
-      <p class="prayer">За Богом бережений народ наш, за правління і все військо Господу помолімся.</p>
-      <p class="prayer">За місто це, і за кожне місто, село і країну, і за тих, що по вірі живуть у них, Господу помолімся.</p>
-      <p class="prayer">За добре поліття, за врожай плодів земних і часи мирні Господу помолімся.</p>
-      <p class="prayer">За плаваючих, подорожуючих, недужих, страждаючих, полонених і за спасіння їх Господу помолімся.</p>
-      <p class="prayer">Щоб визволитися нам від усякої скорботи, гніву й нужди, Господу помолімся.</p>
-      <p class="prayer">Заступи, спаси, помилуй і охорони нас, Боже, Твоєю благодаттю.</p>
-      <p class="prayer">Пресвяту, пречисту, преблагословенну, славну Владичицю нашу Богородицю і Приснодіву Марію з усіма святими пом'янувши, самі себе, і один одного, і все життя наше Христу Богові віддаймо.</p>
-      <div class="rubric">Хор:</div>
-      <p class="prayer">Тобі, Господи.</p>
-    </div>
+    <div id="content"></div>
   </main>
 
+  <script src="chrysostom.js"></script>
+  <script src="basil.js"></script>
+  <script src="presanctified.js"></script>
+  <script src="calendar.js"></script>
   <script>
-    let fontSize = 18;
-    let calType = 'new';
+    window.LITURGIES = window.LITURGIES || {};
+    let fontSize = Number(localStorage.getItem('fontSize')) || 18;
+    let calType = localStorage.getItem('calType') || 'new';
+    let currentService = 'chrysostom';
 
-    function changeFont(delta) {
-      fontSize = Math.min(28, Math.max(14, fontSize + delta));
+    document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+    if (localStorage.getItem('dark') === '1') document.body.classList.add('dark');
+
+    function changeFont(d) {
+      fontSize = Math.min(28, Math.max(14, fontSize + d));
       document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      localStorage.setItem('fontSize', fontSize);
     }
-
     function toggleTheme() {
       document.body.classList.toggle('dark');
+      localStorage.setItem('dark', document.body.classList.contains('dark') ? '1' : '0');
     }
-
     function setCal(type) {
       calType = type;
+      localStorage.setItem('calType', type);
       document.getElementById('btnNew').classList.toggle('active', type === 'new');
       document.getElementById('btnOld').classList.toggle('active', type === 'old');
       updateDate();
     }
-
     function updateDate() {
-      const now = new Date();
-      const target = new Date(now);
-      if (calType === 'old') {
-        target.setDate(target.getDate() - 13);
-      }
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      const formatted = target.toLocaleDateString('uk-UA', options);
-      document.getElementById('dateTitle').textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      const target = new Date();
+      if (calType === 'old') target.setDate(target.getDate() - 13);
+      const str = target.toLocaleDateString('uk-UA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('dateTitle').textContent = str.charAt(0).toUpperCase() + str.slice(1);
+      if (window.updateCalendarInfo) window.updateCalendarInfo(target, calType);
+    }
+    function switchService(key) {
+      currentService = key;
+      const html = window.LITURGIES[key] || '<p class="prayer">Текст цієї служби буде додано на наступному кроці.</p>';
+      document.getElementById('content').innerHTML = html;
+      buildTOC();
+      window.scrollTo(0, 0);
+    }
+    function buildTOC() {
+      const toc = document.getElementById('tocSelect');
+      toc.innerHTML = '<option value="">Зміст...</option>';
+      document.querySelectorAll('#content h2').forEach((h, i) => {
+        h.id = 'sec-' + i;
+        const opt = document.createElement('option');
+        opt.value = h.id;
+        opt.textContent = h.textContent;
+        toc.appendChild(opt);
+      });
+    }
+    function jumpTo(id) {
+      if (!id) return;
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('tocSelect').value = '';
     }
 
-    updateDate();
+    setCal(calType);
+    switchService('chrysostom');
   </script>
 </body>
 </html>
