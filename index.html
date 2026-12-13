@@ -88,7 +88,7 @@
     <div id="content"></div>
   </main>
 
-  <script src="chrysostom.js"></script>
+  <script src="chrysostom.js?v=3"></script>
   <script src="basil.js"></script>
   <script src="presanctified.js"></script>
   <script src="calendar.js"></script>
@@ -148,9 +148,12 @@
       document.getElementById('tocSelect').value = '';
     }
 
-    setCal(calType);
-    switchService('chrysostom');
+    window.addEventListener('load', () => {
+  setCal(calType);
+  switchService('chrysostom');
+});
+    
   </script>
-  <script src="calendar.js"></script>
+  
 </body>
 </html>
